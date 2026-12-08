@@ -11,6 +11,7 @@ NG Labs is a brand of **North Growth Lab LLC**. This is an original reference co
 3. Write [the integration recovery decisions and field contract](integration-recovery.md), including missing/empty values and three acceptance records for an unresolved exchange.
 4. Use [the permission acceptance review](permission-review.md) to pair allowed and refused journeys.
 5. Review [the handover checklist](handover-checklist.md) with the people who will operate the product, including its bounded recovery exercise record.
+6. Use the [revision approval acceptance examples](revision-approval-examples.md) to decide exactly which file a supplier can release after a replacement.
 
 Replace illustrative examples with agreed requirements. Leave credentials and private customer records out of these files. A completed template is a discussion artifact; it does not prove that the controls are implemented or that an integration is available.
 
