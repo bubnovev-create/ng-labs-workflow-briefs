@@ -1,0 +1,69 @@
+{
+  "description": "Fictional acceptance exercise for a customer portal migration. File contents are text stand-ins for artwork. IDs and role names refer only to this example.",
+  "files": [
+    {
+      "file_id": "F-4103",
+      "source_job": "JOB-041",
+      "revision": 3,
+      "proof_text": "Blue shipping label | 6 units per case"
+    },
+    {
+      "file_id": "F-4104",
+      "source_job": "JOB-041",
+      "revision": 4,
+      "proof_text": "Black shipping label | 8 units per case"
+    },
+    {
+      "file_id": "F-5702",
+      "source_job": "JOB-057",
+      "revision": 2,
+      "proof_text": "Orange carton | move fold mark before printing"
+    }
+  ],
+  "source": [
+    {
+      "old_job_id": "JOB-041",
+      "job_state": "closed",
+      "reviewed_revision": 3,
+      "decision": "approved",
+      "decision_by": "Buyer A",
+      "decision_file_id": "F-4103",
+      "next_action": null,
+      "next_owner": null
+    },
+    {
+      "old_job_id": "JOB-057",
+      "job_state": "open",
+      "reviewed_revision": 2,
+      "decision": "changes_requested",
+      "decision_by": "Buyer B",
+      "decision_file_id": "F-5702",
+      "next_action": "submit corrected proof",
+      "next_owner": "Supplier B"
+    }
+  ],
+  "supplier_handoff": [
+    {
+      "old_job_id": "JOB-041",
+      "destination": "read-only archive",
+      "job_state": "closed",
+      "reviewed_revision": 3,
+      "decision": "approved",
+      "decision_by": "Buyer A",
+      "decision_file_id": "F-4104",
+      "next_action": null,
+      "next_owner": null
+    },
+    {
+      "old_job_id": "JOB-057",
+      "destination": "new portal",
+      "job_state": "open",
+      "reviewed_revision": 2,
+      "decision": "changes_requested",
+      "decision_by": "Buyer B",
+      "decision_file_id": "F-5702",
+      "next_action": "submit corrected proof",
+      "next_owner": null
+    }
+  ]
+}

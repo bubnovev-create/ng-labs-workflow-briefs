@@ -12,6 +12,7 @@ NG Labs is a brand of **North Growth Lab LLC**. This is an original reference co
 4. Use [the permission acceptance review](permission-review.md) to pair allowed and refused journeys.
 5. Review [the handover checklist](handover-checklist.md) with the people who will operate the product, including its bounded recovery exercise record.
 6. Use the [revision approval acceptance examples](revision-approval-examples.md) to decide exactly which file a supplier can release after a replacement.
+7. Run the [two-job migration handover test](portal-migration-reconciliation.md) to check an archived approval and a live correction against the source records.
 
 Replace illustrative examples with agreed requirements. Leave credentials and private customer records out of these files. A completed template is a discussion artifact; it does not prove that the controls are implemented or that an integration is available.
 
