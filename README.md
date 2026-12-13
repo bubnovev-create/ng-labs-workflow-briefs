@@ -14,6 +14,8 @@ NG Labs is a brand of **North Growth Lab LLC**. This is an original reference co
 6. Use the [revision approval acceptance examples](revision-approval-examples.md) to decide exactly which file a supplier can release after a replacement.
 7. Run the [two-job migration handover test](portal-migration-reconciliation.md) to check an archived approval and a live correction against the source records.
 
+8. Use [the B2B order exception quote brief](order-exception-quote-brief.md) to price a short-stock decision, a downstream handoff and a change after approval.
+
 Replace illustrative examples with agreed requirements. Leave credentials and private customer records out of these files. A completed template is a discussion artifact; it does not prove that the controls are implemented or that an integration is available.
 
 Before choosing software, complete [the existing-tool versus custom-portal pilot](tool-choice-pilot.md). Compare one task, one awkward exception and observed evidence.
