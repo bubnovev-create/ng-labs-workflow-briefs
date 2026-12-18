@@ -24,6 +24,10 @@ Before choosing software, complete [the existing-tool versus custom-portal pilot
 
 An illustrative service request moves from a customer to a reviewer and then an approver. The application sends an approved request to an operational tool. If no confirmation is available, the request stays visibly unresolved. An authorised operator checks the identified version and destination outcome before deciding whether to repeat the exchange. A late confirmation is reconciled against the same reference. This example describes no live customer system.
 
+## Check an invoice export
+
+[Try the five-invoice demo and local CSV checker](invoice-export.md). Catch a customer mix-up even when the total and row count match.
+
 ## Reading and project context
 
 - [Client portal requirements guide](https://nglabs.cc/insights/client-portal-brief/?utm_source=github&utm_medium=referral&utm_campaign=nglabs_workflow_briefs_20261114)
