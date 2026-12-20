@@ -30,7 +30,7 @@ Repeat one sheet for each relevant role, resource, action and state combination.
 Mark unresolved decisions explicitly; a checked box is not implementation evidence.
 
 Guide: https://nglabs.cc/insights/client-portal-brief/
-Contact: hello@northgrowthlab.com
+Contact: hello@nglabs.cc
 ```
 
 [Full original guide and five illustrative review journeys](https://nglabs.cc/insights/client-portal-brief/?utm_source=github&utm_medium=referral&utm_campaign=nglabs_permission_review_20261115#permission-review)

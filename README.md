@@ -24,6 +24,10 @@ Before choosing software, complete [the existing-tool versus custom-portal pilot
 
 An illustrative service request moves from a customer to a reviewer and then an approver. The application sends an approved request to an operational tool. If no confirmation is available, the request stays visibly unresolved. An authorised operator checks the identified version and destination outcome before deciding whether to repeat the exchange. A late confirmation is reconciled against the same reference. This example describes no live customer system.
 
+## Cover an absent approver
+
+[Run a six-step buyer walkthrough](delegation.md) and compare the cost of temporary approval rights.
+
 ## Check an invoice export
 
 [Try the five-invoice demo and local CSV checker](invoice-export.md). Catch a customer mix-up even when the total and row count match.
@@ -33,6 +37,6 @@ An illustrative service request moves from a customer to a reviewer and then an 
 - [Client portal requirements guide](https://nglabs.cc/insights/client-portal-brief/?utm_source=github&utm_medium=referral&utm_campaign=nglabs_workflow_briefs_20261114)
 - [Integration failure checklist](https://nglabs.cc/insights/integration-failure-checklist/?utm_source=github&utm_medium=referral&utm_campaign=nglabs_workflow_briefs_20261114)
 
-For a scoped web application or portal discussion: **hello@northgrowthlab.com**.
+For a scoped web application or portal discussion: **hello@nglabs.cc**.
 
 Published November2026 by North Growth Lab LLC / NG Labs. No external client results or ranking claims are made.
