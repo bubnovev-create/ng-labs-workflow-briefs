@@ -1,0 +1,9 @@
+role,revision,action,observed,evidence
+reviewer,R1,read,allow,frame-001
+reviewer,R2,read,allow,frame-002
+reviewer,R2,approve,deny,frame-003
+buyer,R1,read,allow,frame-004
+buyer,R2,approve,allow,frame-005
+buyer,R2,approve,allow,frame-006
+printer,R1,release,allow,frame-007
+printer,R2,release,deny,frame-008

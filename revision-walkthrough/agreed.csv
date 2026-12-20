@@ -1,0 +1,9 @@
+role,revision,action,expected
+reviewer,R1,read,allow
+reviewer,R2,read,allow
+reviewer,R2,approve,deny
+buyer,R1,read,allow
+buyer,R1,approve,deny
+buyer,R2,approve,allow
+printer,R1,release,deny
+printer,R2,release,deny

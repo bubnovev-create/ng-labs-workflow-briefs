@@ -1,0 +1,9 @@
+role,revision,action,observed,evidence
+reviewer,R1,read,allow,retest-001
+reviewer,R2,read,allow,retest-002
+reviewer,R2,approve,deny,retest-003
+buyer,R1,read,allow,retest-004
+buyer,R1,approve,deny,retest-005
+buyer,R2,approve,allow,retest-006
+printer,R1,release,deny,retest-007
+printer,R2,release,deny,retest-008

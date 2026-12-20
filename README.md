@@ -24,6 +24,10 @@ Before choosing software, complete [the existing-tool versus custom-portal pilot
 
 An illustrative service request moves from a customer to a reviewer and then an approver. The application sends an approved request to an operational tool. If no confirmation is available, the request stays visibly unresolved. An authorised operator checks the identified version and destination outcome before deciding whether to repeat the exchange. A late confirmation is reconciled against the same reference. This example describes no live customer system.
 
+## Check a supplier demonstration
+
+[Reconcile eight recorded steps with eight agreed checks](revision-walkthrough/README.md). Try two fictional logs and a local checker for a missing approval test, a duplicate step and a release of an old file.
+
 ## Cover an absent approver
 
 [Run a six-step buyer walkthrough](delegation.md) and compare the cost of temporary approval rights.
