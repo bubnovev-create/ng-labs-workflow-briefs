@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Which file will your client see? · NG Labs</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f4f5ee;color:#12291f;margin:0;font:16px/1.5 system-ui,sans-serif}
+main{max-width:970px;margin:auto;padding:28px clamp(16px,4vw,48px) 44px}
+header,footer,.row,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #bcc8be;padding-bottom:18px}
+.brand{font-weight:850;font-size:21px;letter-spacing:-1px}
+.brand span{background:#173c2f;color:#dbff73;padding:3px 6px;border-radius:4px;margin-right:5px}
+.tag,small,.label{font:600 12px/1.45 ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(35px,5.6vw,55px);line-height:1.05;letter-spacing:-.05em;margin:28px 0 12px;max-width:690px}
+.intro{max-width:660px;font-size:17px;color:#385144}
+section{margin:23px 0}
+.desk{background:#12382c;color:white;border-radius:16px;padding:clamp(16px,3vw,26px)}
+.desk .label{color:#d6fc83}
+h2{font-size:21px;line-height:1.2;letter-spacing:-.035em}
+h3{font-size:17px;line-height:1.25}
+.duo,.panels{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.duo div{padding:12px 15px;border-left:3px solid #bced78;background:#204b3c;border-radius:0 6px 6px 0}
+.duo div:last-child{border-color:#f8c582}
+.duo b{display:block;font-size:18px;margin:3px 0}
+.duo small{color:#deebe1}
+button,a{font:inherit;color:inherit;font-weight:650}
+button{cursor:pointer;border:1px solid #8baa9a;border-radius:9px;padding:10px 16px;min-height:44px;background:transparent}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #eb9115;outline-offset:3px}
+button:hover{box-shadow:0 0 0 2px #8baa9a}
+#act{background:#d7fe7b;color:#142e22;border-color:#d7fe7b}
+#message{margin:12px 0 0;font-size:15px;color:#dce9e1}
+.panels{grid-template-columns:repeat(3,1fr)}
+article{border-radius:13px;background:white;padding:17px;border:1px solid #c8d5c9}
+article small{color:#39694e;display:block;margin-bottom:10px}
+article.lock small{color:#78511f}
+article b{font:700 28px/1.4 ui-monospace,monospace;display:block;margin:13px 0 0}
+article p{font-size:15px}
+article.changed{border-color:#4d8055;background:#e7f8d9}
+article.lock{background:#fcf4e6;border-color:#e3d6bd}
+#count{font-size:14px;font-weight:650}
+details{border-top:1px solid #bcc8be;padding:14px 0}
+summary{font-weight:700;cursor:pointer}
+ol{padding-left:24px;margin-bottom:0}
+li{padding:5px 0}
+footer{border-top:1px solid #bcc8be;padding:18px 0;font-size:14px}
+footer a{color:#175335;text-underline-offset:4px}
+@media(max-width:650px){
+.duo,.panels{grid-template-columns:1fr}
+.duo{gap:8px}.duo div{padding:9px 12px}
+article{display:grid;grid-template-columns:1fr auto;gap:4px 10px}
+article small{margin:0} article b{grid-row:1/3;grid-column:2;margin:auto 0}
+article p{grid-column:1/-1} .bar button{flex-grow:1}
+}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><span>NG</span> Labs</div><div class="tag">Client portal demo · 01</div></header>
+<h1>Which file will your client see?</h1>
+<p class="intro">A print shop moves its collection desk from Gate A to Gate B. Two clients have open orders. A third order was collected last week. Try the change and see which instructions each order shows.</p>
+<section class="desk" aria-labelledby="desk-title">
+<div class="row"><h2 id="desk-title">Collection instructions</h2><span class="label" id="phase">Draft ready</span></div>
+<div class="duo"><div><small>Revision 01</small><b>Collect at Gate A</b><span id="one">Published</span></div><div><small>Revision 02</small><b>Collect at Gate B</b><span id="two">Draft</span></div></div>
+<div class="bar"><button type="button" id="act">Approve revision 02</button><button type="button" id="reset">Reset demo</button></div>
+<p id="message" role="status" aria-live="polite">The draft is visible to the editor. All three orders still show Gate A.</p>
+<noscript><p>Enable JavaScript to try the controls. The checklist below explains the expected results.</p></noscript>
+</section>
+<section aria-labelledby="client-title">
+<div class="row"><h2 id="client-title">Client view by order</h2><span id="count">0 of 2 live orders updated</span></div>
+<div class="panels">
+<article><small>Open · 041</small><h3>Orchid Press</h3><b>Gate A</b><p>Follows published file · 01</p></article>
+<article><small>Open · 042</small><h3>Elm Editions</h3><b>Gate A</b><p>Follows published file · 01</p></article>
+<article class="lock"><small>Archived · 033</small><h3>Indigo Books</h3><b>Gate A</b><p>Saved at collection · 01</p></article>
+</div>
+<p>Each card represents a separate client view. Only the reviewer sees all three together here.</p>
+</section>
+<details open><summary>What to ask a portal supplier to show</summary>
+<ol><li>Save a draft, approve it and pause. Both open orders should still show Gate A until publication.</li>
+<li>Publish once. Reopen the two live links in fresh sessions. Both should show Gate B. The closed order should still show Gate A, even after a reload.</li>
+<li>Try a link from the other client’s account. It should reveal neither the document nor its title. Test the file download separately.</li>
+<li>Restore revision 01 and check the history. The record should show who restored it, when and why. Keep revision 02 available for review.</li></ol>
+</details>
+<details><summary>Demo activity</summary><ol id="log"><li>Revision 01 published. Order 033 archived with revision 01.</li></ol></details>
+<footer><span>Fictional example · Local simulation only</span><a href="https://nglabs.cc/client-portal-development/?utm_source=github&utm_medium=referral&utm_campaign=nglabs_shared_files_20261222&utm_content=demo">Discuss a client portal with NG Labs ↗</a></footer>
+<p style="font-size:13px;color:#4e6557">This demo stores nothing on reload and has no accounts, uploads or access controls. Run the permissions and persistence checks in your supplier’s test environment.</p>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+const initial=el('log').firstElementChild.textContent;
+const steps=[
+ ['Draft ready','Published','Draft','Approve revision 02','The draft is visible to the editor. All three orders still show Gate A.'],
+ ['Approved','Published','Approved','Publish revision 02','Approval alone changes no orders. Publishing will update both open orders.'],
+ ['Published','Retained','Published','Restore revision 01','Both open orders now show Gate B. Archived order 033 keeps Gate A.'],
+ ['Restored','Published','Retained','Republish revision 02','Both open orders are back at Gate A. Revision 02 remains in the history.']
+];
+let state=0;
+function render(note){
+ const [phase,one,two,action,message]=steps[state];
+ [['phase',phase],['one',one],['two',two],['act',action],['message',message]].forEach(([id,value])=>el(id).textContent=value);
+ const updated=state===2;
+ document.querySelectorAll('article:not(.lock)').forEach(card=>{
+  card.classList.toggle('changed',updated);
+  card.querySelector('b').textContent=updated?'Gate B':'Gate A';
+  card.querySelector('p').textContent='Follows published file · '+(updated?'02':'01');
+ });
+ el('count').textContent=(updated?'2':'0')+' of 2 live orders updated';
+ const item=document.createElement('li');item.textContent=note;el('log').append(item);
+}
+el('act').onclick=()=>{
+ const notes=['Reviewer approved revision 02.','Publisher released revision 02.','Publisher restored revision 01 for a rollback drill.','Publisher released revision 02 again.'];
+ const note=notes[state];state=state===3?2:state+1;render(note);
+};
+el('reset').onclick=()=>{state=0;el('log').replaceChildren();render(initial)};
+</script>
+</body></html>
