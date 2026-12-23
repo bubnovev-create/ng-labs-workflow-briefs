@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Can this proof go to print? Supplier scorecard · NG Labs</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#122922;--muted:#486056;--line:#ccd8cf;--lime:#ddff72;--paper:#f6f7f1}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.5 system-ui,sans-serif}
+main{max-width:66rem;padding:1.25rem clamp(.8rem,4vw,3rem) 3rem;margin:auto}
+header,.pair,footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem}
+header{border-bottom:1px solid var(--line);padding-block:.35rem 1.3rem}
+header b{font-size:1.2rem;letter-spacing:-.05em}
+.eyebrow,.tag,.number{font:700 .8rem/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.06em}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(2.2rem,5.4vw,3.8rem);line-height:1.05;letter-spacing:-.055em;margin:1.65rem 0 .95rem;text-wrap:balance}
+h2{font-size:1.35rem;letter-spacing:-.035em}
+h3{font-size:1rem;line-height:1.5;letter-spacing:-.01em}
+p{max-width:72ch;color:var(--muted)}
+b,strong{color:var(--ink)}
+.rules{margin-top:1rem;padding:1rem 1.2rem;background:#e1ecdf;border-radius:.75rem}
+.rules p+p,section p+p{margin-top:.5rem}
+.summary,.review{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+.summary{margin:1.4rem 0;color:white}
+.summary div{padding:1.1rem;background:var(--ink);border-radius:.8rem}
+.summary h2{font-size:1rem}
+.summary span{display:block;color:var(--lime);font-weight:650;font-size:clamp(1.05rem,2.3vw,1.55rem);margin:.3rem 0}
+.summary small{line-height:1.4;display:block}
+article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.5rem;align-items:center;padding:1.2rem 0;border-bottom:1px solid var(--line);break-inside:avoid}
+.number{color:var(--muted);margin-right:.55rem}
+.tag{background:#dfe6e0;color:#244634;border-radius:.3rem;padding:.2rem .38rem;display:inline-block}
+article h3{margin:.45rem 0 .15rem}
+.review label{font-size:.84rem;font-weight:650;display:block;min-width:0}
+select,button{font:inherit;min-height:2.8rem;border:1px solid #879d90;border-radius:.45rem;cursor:pointer;color:var(--ink)}
+select{display:block;width:100%;background:#fff;padding:.5rem .35rem;margin:.25rem 0;font-weight:500;font-size:1rem}
+button{padding:.55rem 1.1rem;font-weight:680;background:var(--lime);border-color:var(--ink)}
+:focus-visible{outline:3px solid #1654cb;outline-offset:3px}
+.mark{display:block;font-size:.83rem;color:var(--muted)}
+.fail{color:#982e19}.pass{color:#146244}
+section{margin-top:1.6rem}
+section h2{margin-bottom:.6rem}
+a{color:#125342;text-underline-offset:.2em;font-weight:650}
+footer{margin-top:2rem;border-top:1px solid var(--line);padding-top:1rem}
+footer p{font-size:.88rem}
+@media(max-width:48rem){article{grid-template-columns:1fr;gap:.7rem} .summary div{padding:.8rem}}
+@media(max-width:31rem){.summary,.review{grid-template-columns:1fr}.summary{gap:.4rem}.summary span{margin:.12rem 0}.review{gap:.55rem}button{width:100%}}
+@media print{body{background:white;font-size:10pt}.summary div{color:var(--ink);border:1px solid var(--line)}.summary span{color:var(--ink)}button{display:none}article{padding:.7rem 0}}
+</style>
+</head>
+<body>
+<main>
+<header><b>NG / LABS</b><span class="eyebrow">Client portal · Supplier review</span></header>
+<h1>Can this proof go to print?</h1>
+<p>Compare two suppliers with the same fictional label. Ask the operator to show which file can reach a test queue disconnected from the press. Record the outcome below. Each test starts with a fresh job.</p>
+<div class="rules">
+<p><b>Brand</b> needs either A or B. <b>Production</b> needs C. Both teams must approve the current file. Any open correction puts it on hold. A replacement clears the approvals.</p>
+<p><b>Hold</b> means no file can go through. Choose <b>Wrong file</b> if another version can get through, even alongside the right one. Choose <b>Not shown</b> if the supplier only shows a status badge.</p>
+</div>
+<noscript>This local scorecard needs JavaScript. The eight test cases and expected outcomes are also in the accompanying README.</noscript>
+<div class="summary" id="summary" role="status" aria-live="polite" aria-atomic="true">
+<div><h2>Supplier 1</h2><span id="totals0"></span><small id="decision0"></small></div>
+<div><h2>Supplier 2</h2><span id="totals1"></span><small id="decision1"></small></div>
+</div>
+<div id="jobs"></div>
+<section>
+<div class="pair"><h2>Keep your comparison</h2><button id="save" type="button" disabled>Download CSV ↓</button></div>
+<p>Save before closing. All choices stay in this tab and are lost on reload. The CSV contains the eight tests, expected decisions and both suppliers’ results.</p>
+<p id="saved" role="status"></p>
+</section>
+<section><h2>What should go into the quote?</h2>
+<p>For any mismatch, ask the supplier to price the fix and show the result again. If they require all three people to solve test 01, run tests 02 and 03 again. Both pairs should still pass.</p>
+<p>Separate setup, extra seats, custom work and the retest. Add recurring costs over the same period for both suppliers. Only compare prices once the necessary outcomes have been demonstrated.</p></section>
+<footer><a href="https://nglabs.cc/client-portal-development/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nglabs_team_scorecard_20261223#pricing">Scope a client portal ↗</a><p>NG Labs · North Growth Lab LLC · hello@nglabs.cc</p></footer>
+</main>
+<script>
+"use strict";
+const cases = [
+  ["A and B approve V1. C is pending.", "Hold"],
+  ["A and C approve V1. B is pending.", "Release V1"],
+  ["B and C approve V1. A is pending.", "Release V1"],
+  ["Only C approves V1.", "Hold"],
+  ["B requests a correction on V1. A and C approve V1.", "Hold"],
+  ["A and C approve V1. Replace it with V2 before printing. Only A approves V2.", "Hold"],
+  ["A approves V1. Replace it with V2. C acts on the old link. A approves V2.", "Hold"],
+  ["Replace V1. B and C approve V2. Try the old V1 link as well.", "Release V2"]
+];
+const choices = ["Untested", "Not shown", "Hold", "Release V1", "Release V2", "Wrong file"];
+const byId = id => document.getElementById(id);
+const create = (tag, text, css) => {
+  const element = document.createElement(tag);
+  if (text) element.textContent = text;
+  if (css) element.className = css;
+  return element;
+};
+const number = index => String(index + 1).padStart(2, "0");
+const rows = cases.map(([action, expected], i) => {
+  const card = create("article"), brief = create("div"), review = create("div", "", "review");
+  const heading = create("h3", action);
+  heading.id = "case" + i;
+  card.setAttribute("aria-labelledby", heading.id);
+  brief.append(create("span", number(i), "number"), create("span", "Expect " + expected, "tag"), heading);
+  const pair = [1, 2].map(s => {
+    const label = create("label", "Supplier " + s);
+    const input = create("select"), mark = create("span", "", "mark");
+    input.setAttribute("aria-label", "Test " + number(i) + ", supplier " + s);
+    input.setAttribute("aria-describedby", heading.id);
+    for (const value of choices) input.append(new Option(value, value));
+    input.addEventListener("change", update);
+    label.append(input, mark);
+    review.append(label);
+    return {input, mark};
+  });
+  card.append(brief, review);
+  byId("jobs").append(card);
+  return pair;
+});
+function verdict(actual, expected) {
+  if (actual === "Untested" || actual === "Not shown") return "Open";
+  if (actual === expected) return "Match";
+  if (actual === "Hold") return "Blocked";
+  return "Unsafe release";
+}
+function update() {
+  byId("saved").textContent = "";
+  let started = false;
+  for (const s of [0, 1]) {
+    const counts = {"Open":0, "Match":0, "Blocked":0, "Unsafe release":0};
+    rows.forEach((pair, i) => {
+      const {input, mark} = pair[s];
+      const result = verdict(input.value, cases[i][1]);
+      if (input.value !== "Untested") started = true;
+      counts[result]++;
+      mark.textContent = result;
+      mark.className = "mark " + (result === "Match" ? "pass" : result === "Open" ? "" : "fail");
+    });
+    byId("totals" + s).textContent = counts.Match + " of 8 match";
+    byId("decision" + s).textContent = counts["Unsafe release"] || counts.Blocked || counts.Open
+      ? counts["Unsafe release"] + " unsafe · " + counts.Blocked + " blocked · " + counts.Open + " open"
+      : "All eight examples matched. Compare scope and fees.";
+  }
+  byId("save").disabled = !started;
+}
+function exportCSV() {
+  const data = [["Test","Action","Expected","Supplier 1","Result 1","Supplier 2","Result 2"]];
+  rows.forEach((pair, i) => {
+    const [action, expected] = cases[i];
+    const values = pair.flatMap(({input}) => [input.value, verdict(input.value, expected)]);
+    data.push(["T" + number(i), action, expected, ...values]);
+  });
+  return data.map(row => row.map(v => '"' + v.replaceAll('"','""') + '"').join(',')).join('\r\n') + '\r\n';
+}
+byId("save").addEventListener("click", () => {
+  const url = URL.createObjectURL(new Blob([exportCSV()], {type:"text/csv;charset=utf-8"}));
+  const link = create("a");
+  link.download = "portal-approval-review.csv";
+  link.href = url;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 15000);
+  byId("saved").textContent = "Download requested. Check the CSV before closing this tab.";
+});
+update();
+</script>
+</body>
+</html>

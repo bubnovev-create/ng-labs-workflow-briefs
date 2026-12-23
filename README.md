@@ -24,6 +24,10 @@ Before choosing software, complete [the existing-tool versus custom-portal pilot
 
 An illustrative service request moves from a customer to a reviewer and then an approver. The application sends an approved request to an operational tool. If no confirmation is available, the request stays visibly unresolved. An authorised operator checks the identified version and destination outcome before deciding whether to repeat the exchange. A late confirmation is reconciled against the same reference. This example describes no live customer system.
 
+## Check who can send artwork to print
+
+[Compare two client portal suppliers](team-approvals/README.md) using the same eight approval tests. Try the case where two reviewers sign, but the production team has yet to see the file. The offline scorecard exports a CSV for your estimate.
+
 ## Keep shared files current without changing closed orders
 
 [Try an offline client portal demo](shared-files/README.md). Publish a change to two live orders, check an archived order and roll back. Includes a five-step acceptance table and a test for closing an order between releases.
