@@ -20,6 +20,10 @@ Replace illustrative examples with agreed requirements. Leave credentials and pr
 
 Before choosing software, complete [the existing-tool versus custom-portal pilot](tool-choice-pilot.md). Compare one task, one awkward exception and observed evidence.
 
+## Price a web app integration
+
+[Compare CSV import and live API costs](import-or-api/README.md) for 800 orders a month. Change the dispatch schedule in the offline calculator, then ask both suppliers to handle a cancellation after export.
+
 ## Worked example
 
 An illustrative service request moves from a customer to a reviewer and then an approver. The application sends an approved request to an operational tool. If no confirmation is available, the request stays visibly unresolved. An authorised operator checks the identified version and destination outcome before deciding whether to repeat the exchange. A late confirmation is reconciled against the same reference. This example describes no live customer system.

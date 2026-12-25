@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>CSV import or live API? Web app cost comparison | NG Labs</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#132e2d;--gray:#455e5a;--line:#cbd9d4;--teal:#006654}
+body{margin:0;font:1rem/1.48 system-ui,sans-serif;background:#f5f7f4;color:var(--ink)}
+main{max-width:70rem;margin:auto;padding:clamp(.9rem,3vw,2.5rem)}
+header, .row{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding-bottom:1rem}
+strong.brand{letter-spacing:-.04em;font-size:1.25rem}
+.brand:before{content:"";display:inline-block;width:.72em;height:.72em;background:#bef45a;border:2px solid var(--ink);transform:skewX(-14deg);margin-right:.45em}
+small{color:var(--gray);font-size:.87rem}
+h1,h2,p{margin:0}
+h1{font-size:clamp(1.9rem,4.8vw,3.5rem);letter-spacing:-.05em;line-height:1.06;margin:1.5rem 0 .65rem}
+h2{font-size:1.2rem;letter-spacing:-.025em}
+p{max-width:68ch;color:var(--gray)}
+.grid{display:grid;grid-template-columns:1.12fr 1fr;gap:1.25rem;margin:1.5rem 0;align-items:start}
+section,aside{background:white;border:1px solid var(--line);border-radius:1rem;padding:clamp(.8rem,2.3vw,1.5rem);min-width:0}
+.shared{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin:.8rem 0 .5rem}
+label,th{font-weight:600;font-size:.92rem}
+.shared input{margin-top:.3rem}.shared{align-items:end}
+table{width:100%;table-layout:fixed;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{padding:.52rem .2rem;text-align:right;overflow-wrap:anywhere}
+th:first-child{width:43%;text-align:left}
+tr+tr,tbody tr:first-child{border-top:1px solid #e3ece8}
+thead th{color:var(--teal)}
+input,button,textarea{font:inherit;color:inherit;border:1px solid #92a79f;border-radius:.5rem}
+input,textarea{width:100%;min-width:0;background:#fafcfb;padding:.6rem .45rem}
+input{height:2.8rem;text-align:right;font-variant-numeric:tabular-nums}
+button{font-size:.9rem;background:white;padding:.55rem .8rem;min-height:2.75rem;cursor:pointer;font-weight:650}
+button:hover{background:#eef5f0}
+button:disabled{cursor:default;opacity:.65}
+:focus-visible{outline:3px solid #007966;outline-offset:2px}
+input[aria-invalid=true]{border:2px solid #a52220;background:#fff7f4}
+#problem{color:#92201c;font-weight:600;margin-top:.55rem}
+#tip{font-size:.88rem;margin-top:.6rem}
+.summary{background:var(--ink);color:#fff;padding:1.2rem;border-radius:.75rem;overflow-wrap:anywhere;margin:.9rem 0}
+#verdict{font-size:clamp(1.3rem,2.3vw,1.6rem);font-weight:700;color:#ccfa7c;letter-spacing:-.035em;line-height:1.18;margin-bottom:.6rem}
+#cross{color:white}
+#results th:first-child{width:32%}
+#results td{font-size:.96rem}
+#results tr:last-child{font-weight:700;background:#e5f4ef}
+#results td,#results th{padding:.6rem .3rem}
+details{margin-top:1rem}
+details p{margin-top:.5rem;font-size:.9rem}
+summary{cursor:pointer;font-weight:600;padding:.5rem 0}
+textarea{display:block;resize:vertical;margin:.6rem 0;font: .9rem/1.45 ui-monospace,monospace}
+#copy{background:var(--teal);color:#fff;border-color:transparent}
+#copy:hover{background:var(--ink)}
+@media(max-width:58rem){.grid{grid-template-columns:minmax(0,1fr);gap:1rem}main{max-width:40rem}}
+@media(max-width:28rem){th:first-child{width:38%}td,th{padding:.45rem .14rem}th,label,#results td{font-size:.85rem}input{padding:.55rem .25rem}.shared{align-items:end}.summary{padding:1rem}}
+@media print{body{background:white}button,#brief-section{display:none}.summary{border:1px solid black}.summary p,#verdict,#cross{color:black}section,aside{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header><div><strong class="brand">NG Labs</strong> <small>by North Growth Lab LLC</small></div><small>Web app estimates · USD</small></header>
+<h1>CSV import or live API?</h1>
+<p>How often will your team move orders? Compare two quotes for the same work, including the time people spend checking each transfer.</p>
+<noscript>This local worksheet needs JavaScript to calculate costs.</noscript>
+<div class="grid">
+<section aria-labelledby="setup">
+<div class="row"><h2 id="setup">Your assumptions</h2><button id="reset" type="button">Reset example</button></div>
+<p><small>Example with 800 orders in 20 days. Compare 40, 60 and 80 runs per month for two, three or four daily dispatches. All figures are fictional.</small></p>
+<div class="shared">
+<label>Months of operation<input id="months" value="12" inputmode="numeric"></label>
+<label>Runs per month<input id="runs" value="40" inputmode="numeric"></label>
+</div>
+<table aria-label="Proposal inputs in USD">
+<thead><tr><th scope="col">Quote item</th><th scope="col">CSV import</th><th scope="col">Live API</th></tr></thead>
+<tbody id="inputs"></tbody>
+</table>
+<p id="tip">Count one run per dispatch window. Both quotes cover the same orders. Include staff time for checks and recovery. Use 0 for an item with no cost.</p>
+<p id="problem" role="alert"></p>
+</section>
+<aside aria-labelledby="heading">
+<h2 id="heading">Cost comparison</h2>
+<div role="status" aria-atomic="true" class="summary"><p id="verdict"></p><p id="cross"></p></div>
+<table id="results" aria-label="Cost breakdown in USD">
+<thead><tr><th scope="col">USD</th><th scope="col">CSV import</th><th scope="col">Live API</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+<details><summary>How the numbers work</summary>
+<p>Upfront cost equals build hours times the developer rate plus one-time fees. Monthly staff cost equals runs times minutes per run times staff rate divided by 60. We round both amounts to cents, half up.</p>
+<p>For each month, add staff costs and recurring fees. Multiply that sum by the months of operation, then add the upfront cost. The crossover compares completed months even beyond your chosen period.</p>
+<p>Volumes, rates and fees stay flat. Add setup, maintenance and access costs where applicable. Include recovery time only once. Use consistent tax assumptions. Staff time saved may free capacity without cutting payroll. Enter 1–120 months and 0–100,000 whole runs. Other inputs accept up to two decimal places.</p>
+</details>
+</aside>
+</div>
+<section id="brief-section" aria-labelledby="brief-title">
+<div class="row"><h2 id="brief-title">Take this to your supplier</h2><button type="button" id="copy">Copy comparison</button></div>
+<textarea readonly id="brief" aria-label="Plain text estimate and assumptions" rows="7"></textarea>
+<small id="notice" role="status">Calculations stay on this device. Choose Reset example to restore the sample values.</small>
+</section>
+</main>
+<script>
+"use strict";
+const sides = ["CSV import", "Live API"];
+const fields = [
+  ["hours","Build hours",120,180,1000000],
+  ["dev","Developer USD/hour",100,100,10000],
+  ["once","One-time fees USD",0,0,100000000],
+  ["fees","Recurring USD/month",0,100,100000000],
+  ["minutes","Staff minutes/run",15,3,1440],
+  ["staff","Staff USD/hour",50,50,10000]
+];
+function parseValue(value, label, max, whole = false, min = 0) {
+  const raw = value.trim();
+  if (!raw) throw Error(label + " is missing. Enter a value.");
+  if (!(whole ? /^\d+$/ : /^\d+(?:\.\d{1,2})?$/).test(raw) || Number(raw) > max || Number(raw) < min)
+    throw Error(label + " needs " + (whole ? "a whole number" : "a number with up to two decimal places") + " from " + min + " to " + max + ". Use digits and a decimal point only.");
+  if (whole) return BigInt(raw);
+  const [units, decimals = ""] = raw.split(".");
+  return BigInt(units) * 100n + BigInt(decimals.padEnd(2,"0"));
+}
+const round = (amount, divisor) => (amount + divisor / 2n) / divisor;
+function price(offer, runs, months) {
+  const upfront = round(offer.hours * offer.dev, 100n) + offer.once;
+  const staff = round(offer.minutes * offer.staff * runs, 6000n);
+  const monthly = staff + offer.fees;
+  return {upfront, staff, fees: offer.fees, monthly, total: upfront + months * monthly};
+}
+function money(cents) {
+  return "$" + (cents / 100n).toLocaleString("en-US") +
+    (cents % 100n ? "." + String(cents % 100n).padStart(2,"0") : "");
+}
+function crossover(a, b) {
+  if (a.monthly === b.monthly) {
+    if (a.upfront === b.upfront) return "Both options cost the same at launch and every month.";
+    return "Monthly costs match. " + sides[Number(a.upfront > b.upfront)] + " stays cheaper every month at this volume.";
+  }
+  const index = Number(a.monthly > b.monthly);
+  const [lower, higher] = index ? [b, a] : [a, b];
+  const delta = lower.upfront - higher.upfront;
+  const savings = higher.monthly - lower.monthly;
+  const text = sides[index] + " saves " + money(savings) + " per month. ";
+  if (delta < 0n) return text + "It also costs less upfront and stays cheaper.";
+  if (delta === 0n) return text + "Upfront costs match. It costs less from month 1.";
+  const month = delta / savings;
+  return text + (delta % savings === 0n ? "Totals tie at month " + month + ". " : "") +
+    sides[index] + " costs less from month " + (month + 1n) + ".";
+}
+function compare(offers, runs, months) {
+  const costs = offers.map(o => price(o, runs, months));
+  const [a,b] = costs;
+  const diff = a.total - b.total;
+  const choice = diff === 0n ? "Equal costs at " : sides[Number(diff > 0n)] + " saves " + money(diff < 0n ? -diff : diff) + " over ";
+  return {costs, verdict: choice + months + (months === 1n ? " month" : " months"), cross: crossover(a,b)};
+}
+</script>
+<script>
+const el = id => document.getElementById(id);
+const controls = [
+  [el("months"),"Months of operation",120,true,1],
+  [el("runs"),"Runs per month",100000,true,0]
+];
+for (const [key,label,csv,api,max] of fields) {
+  const row = el("inputs").insertRow();
+  const heading = document.createElement("th");
+  heading.scope = "row";
+  heading.textContent = label;
+  row.appendChild(heading);
+  sides.forEach((name,i) => {
+    const input = document.createElement("input");
+    input.inputMode = "decimal";
+    input.id = key+i;
+    input.setAttribute("aria-label",name + " " + label);
+    input.defaultValue = String(i ? api : csv);
+    row.insertCell().appendChild(input);
+    controls.push([input, name + " " + label, max]);
+  });
+}
+function render() {
+  const values = {};
+  const errors = [];
+  for (const [input, ...args] of controls) {
+    input.removeAttribute("aria-invalid");
+    input.removeAttribute("aria-describedby");
+    try { values[input.id] = parseValue(input.value, ...args); }
+    catch (error) {
+      input.setAttribute("aria-invalid","true");
+      input.setAttribute("aria-describedby","problem");
+      errors.push(error.message);
+    }
+  }
+  el("problem").textContent = errors.join(" ");
+  el("copy").disabled = errors.length > 0;
+  el("notice").textContent = "Calculations stay on this device. Choose Reset example to restore the sample values.";
+  el("rows").replaceChildren();
+  el("brief").value = "";
+  el("results").hidden = errors.length > 0;
+  if (errors.length) {
+    el("verdict").textContent = "Comparison paused";
+    el("cross").textContent = "Correct the highlighted inputs to see the totals.";
+    return;
+  }
+  const offers = sides.map((_,i) => Object.fromEntries(fields.map(([key]) => [key,values[key+i]])));
+  const {costs, verdict, cross} = compare(offers,values.runs,values.months);
+  el("verdict").textContent = verdict;
+  el("cross").textContent = cross;
+  const labels = {upfront:"Upfront",staff:"Staff / mo",fees:"Fees / mo",monthly:"Monthly",total:"Total"};
+  for (const [key,label] of Object.entries(labels)) {
+    const row = el("rows").insertRow();
+    const head = document.createElement("th");
+    head.scope = "row";
+    head.textContent = label;
+    row.appendChild(head);
+    costs.forEach(c => {row.insertCell().textContent = money(c[key]);});
+  }
+  el("brief").value = [
+    "CSV import vs live API | NG Labs planning example | USD",
+    "Operating months = " + values.months + " | Runs per month = " + values.runs,
+    ...sides.map((name,i) => ["",name,
+      ...fields.map(([key,label]) => label + " = " + el(key+i).value.trim()),
+      ...Object.entries(labels).map(([key,label]) => label + " = " + money(costs[i][key]))
+    ].join("\n")),
+    "",verdict + ".", cross, "Assumes constant monthly volume, rates and fees.",
+    "Please confirm who handles a failed transfer, the time allowed for recovery and which charges apply."
+  ].join("\n");
+}
+el("reset").onclick = () => {
+  for (const [input] of controls) input.value = input.defaultValue;
+  render();
+};
+el("copy").onclick = async () => {
+  const brief = el("brief");
+  if (!brief.value) return;
+  try {
+    await navigator.clipboard.writeText(brief.value);
+    el("notice").textContent = "Comparison copied.";
+  } catch {
+    brief.focus();
+    brief.select();
+    el("notice").textContent = "Text selected. Use your device’s Copy command.";
+  }
+};
+document.addEventListener("input",render);
+render();
+</script>
+</body>
+</html>
