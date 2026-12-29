@@ -1,5 +1,7 @@
 # NG Labs — Workflow Briefs
 
+[One print job or two?](late-confirmation.md) Try a 10-minute drill with your supplier. Check 48 message sequences offline to distinguish a repeated confirmation from an extra job.
+
 Practical planning templates for a web application or client portal. Start with one task, the people allowed to act, and the evidence that shows completion.
 
 NG Labs is a brand of **North Growth Lab LLC**. This is an original reference collection, not a client system, framework, monitoring service or security certification. No customer records, credentials or production code are included.
